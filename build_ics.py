@@ -20,6 +20,13 @@ FIP_TEAM = "C R A C BIONICS"
 FIP_TEAMS = ["URANIA MILANO", "ARMANI OLIMPIA MILANO", "C R A C BIONICS",
              "CITTA' DI OPERA", "EBRO MILANO"]
 
+# Partite rinviate: uid -> data/ora che il sito mostra ADESSO ("AAAA-MM-GG HH:MM", ora italiana).
+# Finché il sito mostra esattamente quella data/ora, la partita resta nascosta nel calendario.
+# Appena il sito la cambia (o la toglie), la partita torna da sola. Quando è riprogrammata, puoi cancellare la riga.
+RINVIATE = {
+    "fip-013348@basket-u13": "2026-12-02 18:00",   # Armani Olimpia Milano - Bionics (rinviata)
+}
+
 # Inizio stagione: una data PRIMA di questa è considerata un errore di battitura sull'anno (es. 2026 al posto di 2027)
 SEASON_START = datetime(2026, 8, 1, tzinfo=ZoneInfo("Europe/Rome"))
 # ----------------------------
@@ -119,6 +126,15 @@ if not uisp or not fip:
     sys.exit("Una fonte non ha restituito partite: file NON aggiornato")
 
 events = {**uisp, **fip}
+for uid, when in RINVIATE.items():
+    ev = events.get(uid)
+    if ev is None:
+        print(f"Rinviata {uid}: non presente sul sito (resta nascosta, tornerà quando verrà riprogrammata)")
+    elif ev[0].strftime("%Y-%m-%d %H:%M") == when:
+        del events[uid]
+        print(f"Rinviata {uid}: il sito mostra ancora {when} -> nascosta")
+    else:
+        print(f"Rinviata {uid}: NUOVA data sul sito {ev[0]:%d/%m/%Y %H:%M} -> torna nel calendario (puoi cancellare la riga da RINVIATE)")
 F = "%Y%m%dT%H%M%SZ"
 now = datetime.now(UTC).strftime(F)
 out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Basket U13//IT", "CALSCALE:GREGORIAN",
