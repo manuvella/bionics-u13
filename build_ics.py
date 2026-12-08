@@ -23,8 +23,15 @@ FIP_TEAMS = ["URANIA MILANO", "ARMANI OLIMPIA MILANO", "C R A C BIONICS",
 # Partite rinviate: uid -> data/ora che il sito mostra ADESSO ("AAAA-MM-GG HH:MM", ora italiana).
 # Finché il sito mostra esattamente quella data/ora, la partita resta nascosta nel calendario.
 # Appena il sito la cambia (o la toglie), la partita torna da sola. Quando è riprogrammata, puoi cancellare la riga.
+# Esempio: "fip-013348@basket-u13": "2026-12-02 18:00",
 RINVIATE = {
-    "fip-013348@basket-u13": "2026-12-02 18:00",   # Armani Olimpia Milano - Bionics (rinviata)
+}
+
+# Modifiche manuali (orario/campo cambiati ma il sito non è aggiornato):
+#   uid -> {"sito": data/ora che il sito mostra ADESSO, "start": data/ora vera, "loc": campo (facoltativo), "note": testo nel titolo (facoltativo)}
+# La modifica vale solo finché il sito mostra ancora la data/ora "sito". Quando il sito viene aggiornato, vince il sito.
+MODIFICHE = {
+    "uisp-10030@basket-u13": {"sito": "2026-12-13 11:45", "start": "2026-12-13 09:30", "note": "orario anticipato"},
 }
 
 # Inizio stagione: una data PRIMA di questa è considerata un errore di battitura sull'anno (es. 2026 al posto di 2027)
@@ -135,6 +142,21 @@ for uid, when in RINVIATE.items():
         print(f"Rinviata {uid}: il sito mostra ancora {when} -> nascosta")
     else:
         print(f"Rinviata {uid}: NUOVA data sul sito {ev[0]:%d/%m/%Y %H:%M} -> torna nel calendario (puoi cancellare la riga da RINVIATE)")
+for uid, m in MODIFICHE.items():
+    ev = events.get(uid)
+    if ev is None:
+        print(f"Modifica {uid}: partita non presente sul sito, ignorata")
+        continue
+    st, title, venue, url = ev
+    if st.strftime("%Y-%m-%d %H:%M") != m["sito"]:
+        print(f"Modifica {uid}: il sito ora mostra {st:%d/%m/%Y %H:%M} (non più {m['sito']}) -> vale il sito, puoi cancellare la riga")
+        continue
+    new_start = datetime.strptime(m["start"], "%Y-%m-%d %H:%M").replace(tzinfo=TZ)
+    if m.get("note"):
+        title += f" ({m['note']})"
+    events[uid] = (new_start, title, m.get("loc", venue), url)
+    print(f"Modifica {uid}: {st:%d/%m %H:%M} -> {new_start:%d/%m %H:%M}")
+
 F = "%Y%m%dT%H%M%SZ"
 now = datetime.now(UTC).strftime(F)
 out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Basket U13//IT", "CALSCALE:GREGORIAN",
