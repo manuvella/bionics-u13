@@ -127,10 +127,25 @@ def esc(s):
     return s.replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;")
 
 
-uisp, fip = scrape_uisp(), scrape_fip()
+uisp = scrape_uisp()
+# FIP non bloccante: a fine fase il PDF calendario può sparire in attesa del nuovo girone.
+# Se non risponde, aggiorniamo comunque l'UISP e conserviamo le partite FIP già nel .ics.
+fip, fip_preservate = {}, []
+try:
+    fip = scrape_fip()
+except Exception as e:
+    print(f"ATTENZIONE: FIP non raggiungibile ({type(e).__name__}: {e}); aggiorno solo UISP, FIP conservate dal file esistente")
+if not fip:
+    try:
+        vecchio = open("partite.ics", encoding="utf-8").read()
+        fip_preservate = [b for b in re.findall(r"BEGIN:VEVENT\r?\n.*?END:VEVENT", vecchio, re.S)
+                          if "UID:fip-" in b]
+        print(f"FIP: nessuna partita nuova, conservo {len(fip_preservate)} eventi FIP esistenti")
+    except FileNotFoundError:
+        print("FIP: nessuna partita e nessun file esistente da conservare")
 print("UISP:", len(uisp), "| FIP:", len(fip))
-if not uisp or not fip:
-    sys.exit("Una fonte non ha restituito partite: file NON aggiornato")
+if not uisp:
+    sys.exit("UISP non ha restituito partite: file NON aggiornato")
 
 events = {**uisp, **fip}
 for uid, when in RINVIATE.items():
@@ -169,5 +184,7 @@ for uid, (st, title, venue, url) in sorted(events.items(), key=lambda x: x[1][0]
             f"SUMMARY:{esc(title)}", f"LOCATION:{esc(venue)}", f"URL:{url}",
             "BEGIN:VALARM", "TRIGGER:-PT90M", "ACTION:DISPLAY", "DESCRIPTION:Partita", "END:VALARM",
             "END:VEVENT"]
+for blocco in fip_preservate:
+    out += blocco.replace("\r\n", "\n").split("\n")
 out.append("END:VCALENDAR")
 open("partite.ics", "w", encoding="utf-8", newline="").write("\r\n".join(out) + "\r\n")
