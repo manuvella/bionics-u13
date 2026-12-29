@@ -14,11 +14,12 @@ UISP_BASE = UISP_SITE + "/milano/70/130"
 
 FIP_PDF = "https://backend.fip.it/api/v1/calendario.pdf"
 FIP_PARAMS = {"comitato_codice": "RLO", "regione_codice": "LO", "sesso": "M",
-              "codice_campionato": "U13S/M", "codice_fase": "1", "codice_girone": "85961",
+              "codice_campionato": "U13S/M", "codice_fase": "3", "codice_girone": "87383",
               "codice_andata_ritorno": "1", "giornata": "1"}
 FIP_TEAM = "C R A C BIONICS"
-FIP_TEAMS = ["URANIA MILANO", "ARMANI OLIMPIA MILANO", "C R A C BIONICS",
-             "CITTA' DI OPERA", "EBRO MILANO"]
+FIP_TEAMS = ["CENTRO SCHUSTER MILANO", "VIRTUS BINASCO", "PALL. MELEGNANO",
+             "NUOVA OLYMPIA BK VOGHERA", "C R A C BIONICS",
+             "BASKET PIOLTELLO", "BASKET LODI"]
 
 # Partite rinviate: uid -> data/ora che il sito mostra ADESSO ("AAAA-MM-GG HH:MM", ora italiana).
 # Finché il sito mostra esattamente quella data/ora, la partita resta nascosta nel calendario.

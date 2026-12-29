@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT3H
 X-PUBLISHED-TTL:PT3H
 BEGIN:VEVENT
 UID:uisp-6239@basket-u13
-DTSTAMP:20261229T055624Z
+DTSTAMP:20261229T085712Z
 DTSTART:20261024T130000Z
 DTEND:20261024T143000Z
 SUMMARY:🏀 [UISP] NCS CORSICO U13 - Bionics
@@ -22,7 +22,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:uisp-6242@basket-u13
-DTSTAMP:20261229T055624Z
+DTSTAMP:20261229T085712Z
 DTSTART:20261031T163000Z
 DTEND:20261031T180000Z
 SUMMARY:🏀 [UISP] Bionics - STARSTEAM U13 M
@@ -36,7 +36,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:uisp-10025@basket-u13
-DTSTAMP:20261229T055624Z
+DTSTAMP:20261229T085712Z
 DTSTART:20261108T100000Z
 DTEND:20261108T113000Z
 SUMMARY:🏀 [UISP] U13 Starsteam BLU - Bionics
@@ -50,7 +50,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:uisp-6246@basket-u13
-DTSTAMP:20261229T055624Z
+DTSTAMP:20261229T085712Z
 DTSTART:20261115T103000Z
 DTEND:20261115T120000Z
 SUMMARY:🏀 [UISP] EDILPLUS Basket Corsico U 13 - Bionics
@@ -64,7 +64,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:uisp-6247@basket-u13
-DTSTAMP:20261229T055624Z
+DTSTAMP:20261229T085712Z
 DTSTART:20261122T140000Z
 DTEND:20261122T153000Z
 SUMMARY:🏀 [UISP] Bionics - Centro Asteria U13
@@ -78,7 +78,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:uisp-6249@basket-u13
-DTSTAMP:20261229T055624Z
+DTSTAMP:20261229T085712Z
 DTSTART:20261129T163000Z
 DTEND:20261129T180000Z
 SUMMARY:🏀 [UISP] Bionics - NCS CORSICO U13
@@ -92,7 +92,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:uisp-6252@basket-u13
-DTSTAMP:20261229T055624Z
+DTSTAMP:20261229T085712Z
 DTSTART:20261202T174500Z
 DTEND:20261202T191500Z
 SUMMARY:🏀 [UISP] STARSTEAM U13 M - Bionics
@@ -106,7 +106,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:uisp-10030@basket-u13
-DTSTAMP:20261229T055624Z
+DTSTAMP:20261229T085712Z
 DTSTART:20261213T083000Z
 DTEND:20261213T100000Z
 SUMMARY:🏀 [UISP] Bionics - U13 Starsteam BLU
@@ -120,7 +120,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:uisp-6257@basket-u13
-DTSTAMP:20261229T055624Z
+DTSTAMP:20261229T085712Z
 DTSTART:20270109T140000Z
 DTEND:20270109T153000Z
 SUMMARY:🏀 [UISP] Centro Asteria U13 - Bionics
@@ -133,8 +133,22 @@ DESCRIPTION:Partita
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:fip-029029@basket-u13
+DTSTAMP:20261229T085712Z
+DTSTART:20270117T100000Z
+DTEND:20270117T113000Z
+SUMMARY:🏀 [FIP] Nuova Olympia Bk Voghera - Bionics
+LOCATION:Palaoltrepo - Via I Maggio ang. Mart.Libertа VOGHERA (PV)
+URL:https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RLO&regione_codice=LO&sesso=M&codice_campionato=U13S%2FM&codice_fase=3&codice_girone=87383&codice_andata_ritorno=1&giornata=1
+BEGIN:VALARM
+TRIGGER:-PT90M
+ACTION:DISPLAY
+DESCRIPTION:Partita
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:uisp-6256@basket-u13
-DTSTAMP:20261229T055624Z
+DTSTAMP:20261229T085712Z
 DTSTART:20270117T104500Z
 DTEND:20270117T121500Z
 SUMMARY:🏀 [UISP] Bionics - EDILPLUS Basket Corsico U 13
@@ -147,13 +161,153 @@ DESCRIPTION:Partita
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:fip-013352@basket-u13
-DTSTAMP:20261221T222312Z
-DTSTART:20261220T170000Z
-DTEND:20261220T183000Z
-SUMMARY:🏀 [FIP] Ebro Milano - Bionics
-LOCATION:Istituto Agnesi - Via C. Bazzi 18 MILANO (MI)
-URL:https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RLO&regione_codice=LO&sesso=M&codice_campionato=U13S%2FM&codice_fase=1&codice_girone=85961&codice_andata_ritorno=1&giornata=1
+UID:fip-029033@basket-u13
+DTSTAMP:20261229T085712Z
+DTSTART:20270123T163000Z
+DTEND:20270123T180000Z
+SUMMARY:🏀 [FIP] Bionics - Basket Lodi
+LOCATION:Palestra Scuole Medie L.Conti - Via Tiziano 7 BUCCINASCO (MI)
+URL:https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RLO&regione_codice=LO&sesso=M&codice_campionato=U13S%2FM&codice_fase=3&codice_girone=87383&codice_andata_ritorno=1&giornata=1
+BEGIN:VALARM
+TRIGGER:-PT90M
+ACTION:DISPLAY
+DESCRIPTION:Partita
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fip-029036@basket-u13
+DTSTAMP:20261229T085712Z
+DTSTART:20270130T160000Z
+DTEND:20270130T173000Z
+SUMMARY:🏀 [FIP] Pall. Melegnano - Bionics
+LOCATION:Palestra - Via Giardino ang\, Via Morvillo MELEGNANO (MI)
+URL:https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RLO&regione_codice=LO&sesso=M&codice_campionato=U13S%2FM&codice_fase=3&codice_girone=87383&codice_andata_ritorno=1&giornata=1
+BEGIN:VALARM
+TRIGGER:-PT90M
+ACTION:DISPLAY
+DESCRIPTION:Partita
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fip-029040@basket-u13
+DTSTAMP:20261229T085712Z
+DTSTART:20270206T163000Z
+DTEND:20270206T180000Z
+SUMMARY:🏀 [FIP] Bionics - Centro Schuster Milano
+LOCATION:Palestra Scuole Medie L.Conti - Via Tiziano 7 BUCCINASCO (MI)
+URL:https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RLO&regione_codice=LO&sesso=M&codice_campionato=U13S%2FM&codice_fase=3&codice_girone=87383&codice_andata_ritorno=1&giornata=1
+BEGIN:VALARM
+TRIGGER:-PT90M
+ACTION:DISPLAY
+DESCRIPTION:Partita
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fip-029041@basket-u13
+DTSTAMP:20261229T085712Z
+DTSTART:20270213T143000Z
+DTEND:20270213T160000Z
+SUMMARY:🏀 [FIP] Basket Pioltello - Bionics
+LOCATION:Palestra - Via Palermo - Fraz. Limito PIOLTELLO (MI)
+URL:https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RLO&regione_codice=LO&sesso=M&codice_campionato=U13S%2FM&codice_fase=3&codice_girone=87383&codice_andata_ritorno=1&giornata=1
+BEGIN:VALARM
+TRIGGER:-PT90M
+ACTION:DISPLAY
+DESCRIPTION:Partita
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fip-029046@basket-u13
+DTSTAMP:20261229T085712Z
+DTSTART:20270220T163000Z
+DTEND:20270220T180000Z
+SUMMARY:🏀 [FIP] Bionics - Virtus Binasco
+LOCATION:Palestra Scuole Medie L.Conti - Via Tiziano 7 BUCCINASCO (MI)
+URL:https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RLO&regione_codice=LO&sesso=M&codice_campionato=U13S%2FM&codice_fase=3&codice_girone=87383&codice_andata_ritorno=1&giornata=1
+BEGIN:VALARM
+TRIGGER:-PT90M
+ACTION:DISPLAY
+DESCRIPTION:Partita
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fip-029052@basket-u13
+DTSTAMP:20261229T085712Z
+DTSTART:20270306T163000Z
+DTEND:20270306T180000Z
+SUMMARY:🏀 [FIP] Bionics - Nuova Olympia Bk Voghera
+LOCATION:Palestra Scuole Medie L.Conti - Via Tiziano 7 BUCCINASCO (MI)
+URL:https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RLO&regione_codice=LO&sesso=M&codice_campionato=U13S%2FM&codice_fase=3&codice_girone=87383&codice_andata_ritorno=1&giornata=1
+BEGIN:VALARM
+TRIGGER:-PT90M
+ACTION:DISPLAY
+DESCRIPTION:Partita
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fip-029055@basket-u13
+DTSTAMP:20261229T085712Z
+DTSTART:20270314T150000Z
+DTEND:20270314T163000Z
+SUMMARY:🏀 [FIP] Basket Lodi - Bionics
+LOCATION:PALESTRA ITIS - Via Giovanni XXIII 7 LODI (LO)
+URL:https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RLO&regione_codice=LO&sesso=M&codice_campionato=U13S%2FM&codice_fase=3&codice_girone=87383&codice_andata_ritorno=1&giornata=1
+BEGIN:VALARM
+TRIGGER:-PT90M
+ACTION:DISPLAY
+DESCRIPTION:Partita
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fip-029056@basket-u13
+DTSTAMP:20261229T085712Z
+DTSTART:20270320T163000Z
+DTEND:20270320T180000Z
+SUMMARY:🏀 [FIP] Bionics - Pall. Melegnano
+LOCATION:Palestra Scuole Medie L.Conti - Via Tiziano 7 BUCCINASCO (MI)
+URL:https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RLO&regione_codice=LO&sesso=M&codice_campionato=U13S%2FM&codice_fase=3&codice_girone=87383&codice_andata_ritorno=1&giornata=1
+BEGIN:VALARM
+TRIGGER:-PT90M
+ACTION:DISPLAY
+DESCRIPTION:Partita
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fip-029059@basket-u13
+DTSTAMP:20261229T085712Z
+DTSTART:20270404T140000Z
+DTEND:20270404T153000Z
+SUMMARY:🏀 [FIP] Centro Schuster Milano - Bionics
+LOCATION:Centro Schuster - Via Padre Lodovico Morell s.j. MILANO (MI)
+URL:https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RLO&regione_codice=LO&sesso=M&codice_campionato=U13S%2FM&codice_fase=3&codice_girone=87383&codice_andata_ritorno=1&giornata=1
+BEGIN:VALARM
+TRIGGER:-PT90M
+ACTION:DISPLAY
+DESCRIPTION:Partita
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fip-029064@basket-u13
+DTSTAMP:20261229T085712Z
+DTSTART:20270410T153000Z
+DTEND:20270410T170000Z
+SUMMARY:🏀 [FIP] Bionics - Basket Pioltello
+LOCATION:Palestra Scuole Medie L.Conti - Via Tiziano 7 BUCCINASCO (MI)
+URL:https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RLO&regione_codice=LO&sesso=M&codice_campionato=U13S%2FM&codice_fase=3&codice_girone=87383&codice_andata_ritorno=1&giornata=1
+BEGIN:VALARM
+TRIGGER:-PT90M
+ACTION:DISPLAY
+DESCRIPTION:Partita
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fip-029065@basket-u13
+DTSTAMP:20261229T085712Z
+DTSTART:20270418T140000Z
+DTEND:20270418T153000Z
+SUMMARY:🏀 [FIP] Virtus Binasco - Bionics
+LOCATION:Tensostruttura Turati - Via Turati 12 BINASCO (MI)
+URL:https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RLO&regione_codice=LO&sesso=M&codice_campionato=U13S%2FM&codice_fase=3&codice_girone=87383&codice_andata_ritorno=1&giornata=1
 BEGIN:VALARM
 TRIGGER:-PT90M
 ACTION:DISPLAY
